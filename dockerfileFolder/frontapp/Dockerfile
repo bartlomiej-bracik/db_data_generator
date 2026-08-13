@@ -1,9 +1,9 @@
-From dhi.io/node:24-alpine3.22-dev AS builder
+From node:24-alpine AS builder
 
 
-WORKDIR /frontapp
+WORKDIR /frontapp/web_page/
 
-COPY package.json package-lock.json* ./
+COPY web_page/package.json web_page/package-lock.json* ./
      
 
 RUN --mount=type=cache,target=/root/.npm npm ci
@@ -15,7 +15,7 @@ RUN npm run build
 ##########
 FROM docker.io/library/nginx:latest AS runner
 
-COPY --chown=nginx:nginx --from=builder /frontapp/dist /usr/share/nginx/html
+COPY --chown=nginx:nginx --from=builder /frontapp/web_page/dist /usr/share/nginx/html
 
 USER nginx
 

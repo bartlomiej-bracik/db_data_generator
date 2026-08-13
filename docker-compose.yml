@@ -14,6 +14,14 @@ services:
     mysql: 
       condition: service_healthy
  
+ front-app:
+   build:
+     context: ./web_page
+     dockerfile: Dockerfile
+   container_name: Webpage
+   ports:
+      - "8010:80"
+
      
  mysql:
     image: mysql
@@ -25,7 +33,7 @@ services:
       MYSQL_PASSWORD: ${MYSQL_PASSWORD} 
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
     ports:
-       - "8090:8090"
+       - "8090:3306"
     volumes:
        - mysql_data:/var/lib/mysql
     healthcheck:
