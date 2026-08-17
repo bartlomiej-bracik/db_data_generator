@@ -3,18 +3,8 @@ import uvicorn
 import json
 from services import generator as gen
 from pydantic import BaseModel
-
-class GenInfo(BaseModel):
-    db_name: str
-    db_address: str | None = None
-    db_port: str | None = None
-    num_of_records: int
-    include_name: bool
-    include_email: bool
-    include_address: bool
-    include_phone_number:bool
-    include_job: bool
-
+from others import GenInfo
+from services import dbConnector as dbCon
 
 app = FastAPI()
 
@@ -24,7 +14,7 @@ app = FastAPI()
 
 @app.post("/generate/")
 async def create_item(gInfo: GenInfo):
-    return gInfo
+    return dbCon.connection(gInfo)
 
 
 @app.get("/")
