@@ -1,4 +1,5 @@
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 import uvicorn
 import json
 from services import generator as gen
@@ -8,13 +9,20 @@ from services import dbConnector as dbCon
 
 app = FastAPI()
 
-
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:8010"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 
 
 @app.post("/generate/")
 async def create_item(gInfo: GenInfo):
-    return dbCon.connection(gInfo)
+    #return dbCon.connection(gInfo)
+    return gInfo
 
 
 @app.get("/")

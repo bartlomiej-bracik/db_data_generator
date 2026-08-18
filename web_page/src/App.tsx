@@ -2,6 +2,7 @@
 import './App.css'
 import Button from '@mui/material/Button'
 import ResponsiveAppBar from "./UpBar";
+import React from "react";
 
 import TextField from '@mui/material/TextField'
 
@@ -15,6 +16,40 @@ import Box from '@mui/material/Box';
 
 function App() {
  
+  const submitToGenerator = async (e:React.FormEvent<HTMLFormElement>) => {
+  e.preventDefault();
+
+  const formData = new FormData(e.currentTarget);
+
+  const data = {
+    db_address: formData.get("db_address"),
+    db_port: formData.get("db_port"),
+    db_name: formData.get("db_name"),
+    db_table_name: formData.get("db_table_name"),
+    db_login: formData.get("db_login"),
+    num_of_records: 10, 
+    db_password: formData.get("db_password"),
+    include_name: formData.has("sw_name"),
+    include_email: formData.has("sw_email"),
+    include_address: formData.has("sw_address"),
+    include_phone_num: formData.has("sw_phone_num"),
+    include_job: formData.has("sw_job"),
+  };
+
+  console.log(data);
+
+  const response = await fetch("http://localhost:8000/generate/", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(data),
+  });
+
+  const result = await response.json();
+
+  alert(result.message);
+};
 
   return (
     <>
@@ -36,23 +71,28 @@ function App() {
  
     } }}
     >
-        <FormGroup>
-      <TextField id="db_address" label="DB Addres" variant="standard" />
-      <TextField id="db_port" label="DB Port" variant="standard" />
-      <TextField id="db_name" label="DB Name" variant="standard" />
-      <TextField id="db_table_name" label="Table Name" variant="standard" />
+
+      <form onSubmit={submitToGenerator}> <FormGroup >
+      <TextField name="db_address" label="DB Addres" variant="standard" value="192.168.1.46" />
+      <TextField name="db_port" label="DB Port" variant="standard" value="3306"/>
+      <TextField name="db_name" label="DB Name" variant="standard" value="testowa_z_frontendu"/>
+      <TextField name="db_table_name" label="Table Name" variant="standard" value="testowa_z_dockera"/>
       
+      <TextField name="db_login" label="Table Name" variant="standard" value="app"/>
+      <TextField name="db_password" label="Table Name" variant="standard" value="haslo123"/>
 
 
-      <FormControlLabel id="sw_name" control={<Switch defaultChecked />} label="Name" />
-      <FormControlLabel id="sw_email"  control={<Switch />} label="Email" />
-      <FormControlLabel id="sw_address"  control={<Switch />} label="Address" />
-      <FormControlLabel id="sw_phon_num"  control={<Switch />} label="Phone number" />
-      <FormControlLabel id="sw_job"  control={<Switch />} label="Job" />
+      <FormControlLabel control={<Switch name="sw_name" defaultChecked />} label="Name" />
+      <FormControlLabel control={<Switch name="sw_email" />} label="Email" />
+      <FormControlLabel control={<Switch name="sw_address"/>} label="Address" />
+      <FormControlLabel control={<Switch name="sw_phon_num"  />} label="Phone number" />
+      <FormControlLabel control={<Switch name="sw_job" />} label="Job" />
 
-    </FormGroup>
+       <Button variant="text" type="submit">Generuj </Button>
+
+    </FormGroup> </form>
     
-      <Button variant="text">Generuj </Button>
+     
     
 
     </Card>

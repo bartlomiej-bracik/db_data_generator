@@ -4,6 +4,7 @@ class GenInfo(BaseModel):
     db_name: str
     db_login:str
     db_password:str
+    db_table_name:str
     db_address: str | None = None
     db_port: str | None = None
     num_of_records: int
