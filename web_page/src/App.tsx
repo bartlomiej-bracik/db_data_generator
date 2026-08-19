@@ -2,7 +2,7 @@
 import './App.css'
 import Button from '@mui/material/Button'
 import ResponsiveAppBar from "./UpBar";
-import React from "react";
+//import React from "react";
 
 import TextField from '@mui/material/TextField'
 
@@ -11,6 +11,7 @@ import Switch from '@mui/material/Switch'
 import FormGroup from '@mui/material/FormGroup'
 import Card from '@mui/material/Card';
 import Box from '@mui/material/Box';
+import  {Stack} from "@mui/material";
 
 
 
@@ -48,7 +49,7 @@ function App() {
   alert( JSON.stringify(data))
   const result = await response.json();
 
-  alert(result.message);
+  console.log(result.message);
 };
 
   return (
@@ -73,6 +74,7 @@ function App() {
     >
 
       <form onSubmit={submitToGenerator}> <FormGroup >
+      <Stack direction="column" spacing={2}>
       <TextField name="db_address" label="DB Addres" variant="standard" defaultValue="192.168.1.46" />
       <TextField name="db_port" label="DB Port" variant="standard" defaultValue="3306"/>
       <TextField name="db_name" label="DB Name" variant="standard" defaultValue="testowa_z_frontendu"/>
@@ -80,7 +82,7 @@ function App() {
       
       <TextField name="db_login" label="Table Name" variant="standard" defaultValue="app"/>
       <TextField name="db_password" label="Table Name" variant="standard" defaultValue="haslo123"/>
-
+      </Stack>
 
       <FormControlLabel control={<Switch name="sw_name" defaultChecked />} label="Name" />
       <FormControlLabel control={<Switch name="sw_email" />} label="Email" />
