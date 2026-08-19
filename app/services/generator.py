@@ -4,7 +4,7 @@ def generatorOfName (i:int):
     generatedValue = []
     for i0 in range(i):
         generatedValue.append(fake.name())
-    return generatedValue
+    return fake.name()
 
 def generatorOfEmail (i:int):
     generatedValue = []

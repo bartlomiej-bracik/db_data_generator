@@ -22,17 +22,17 @@ function App() {
   const formData = new FormData(e.currentTarget);
 
   const data = {
-    db_address: formData.get("db_address"),
-    db_port: formData.get("db_port"),
     db_name: formData.get("db_name"),
+    db_address: formData.get("db_address"),
     db_table_name: formData.get("db_table_name"),
     db_login: formData.get("db_login"),
-    num_of_records: 10, 
+    db_port: formData.get("db_port"),
     db_password: formData.get("db_password"),
+    num_of_records: 10, 
     include_name: formData.has("sw_name"),
     include_email: formData.has("sw_email"),
     include_address: formData.has("sw_address"),
-    include_phone_num: formData.has("sw_phone_num"),
+    include_phone_number: formData.has("sw_phone_num"),
     include_job: formData.has("sw_job"),
   };
 
@@ -45,7 +45,7 @@ function App() {
     },
     body: JSON.stringify(data),
   });
-
+  alert( JSON.stringify(data))
   const result = await response.json();
 
   alert(result.message);
@@ -73,13 +73,13 @@ function App() {
     >
 
       <form onSubmit={submitToGenerator}> <FormGroup >
-      <TextField name="db_address" label="DB Addres" variant="standard" value="192.168.1.46" />
-      <TextField name="db_port" label="DB Port" variant="standard" value="3306"/>
-      <TextField name="db_name" label="DB Name" variant="standard" value="testowa_z_frontendu"/>
-      <TextField name="db_table_name" label="Table Name" variant="standard" value="testowa_z_dockera"/>
+      <TextField name="db_address" label="DB Addres" variant="standard" defaultValue="192.168.1.46" />
+      <TextField name="db_port" label="DB Port" variant="standard" defaultValue="3306"/>
+      <TextField name="db_name" label="DB Name" variant="standard" defaultValue="testowa_z_frontendu"/>
+      <TextField name="db_table_name" label="Table Name" variant="standard" defaultValue="testowa_z_dockera"/>
       
-      <TextField name="db_login" label="Table Name" variant="standard" value="app"/>
-      <TextField name="db_password" label="Table Name" variant="standard" value="haslo123"/>
+      <TextField name="db_login" label="Table Name" variant="standard" defaultValue="app"/>
+      <TextField name="db_password" label="Table Name" variant="standard" defaultValue="haslo123"/>
 
 
       <FormControlLabel control={<Switch name="sw_name" defaultChecked />} label="Name" />

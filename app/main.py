@@ -21,15 +21,15 @@ app.add_middleware(
 
 @app.post("/generate/")
 async def create_item(gInfo: GenInfo):
-    #return dbCon.connection(gInfo)
-    return gInfo
+    return dbCon.connection(gInfo)
+    #return gInfo
 
 
 @app.get("/")
 def home():
     generatedName = gen.generatorOfName(5)
-    #return {"message": "Test" }
-    return json.dumps([{"name": name} for name in generatedName])
+    return {"message": "Test" }
+    #return json.dumps([{"name": name} for name in generatedName])
 
 
 if __name__ == "__main__":
