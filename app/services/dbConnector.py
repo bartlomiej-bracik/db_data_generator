@@ -17,7 +17,8 @@ def connection(info: GenInfo):
         connection.execute(text(create_comend(info)))
         for i in range(info.num_of_records):
              connection.execute(text(insert_comend(info)))
-        result = connection.execute(text(f"SELECT * FROM {info.db_table_name} "))
+             connection.commit()
+        result = connection.execute(text(f"SELECT * FROM {info.db_table_name} ;"))
         print(result.fetchone())
         respons_maped = result.mappings().all()
         respons_json = json.dumps(respons_maped, default=str)
@@ -52,24 +53,25 @@ def insert_comend(info: GenInfo):
     Part2_STR = ""
     
     if info.include_name:
-        Part1_STR = "name,"
-        Part2_STR = f"{gen.generatorOfName},"
+        Part1_STR += "name,"
+        Part2_STR += f"\' {str(gen.generatorOfName())}\' ,"
     if info.include_email:
-        Part1_STR = "email,"
-        Part2_STR = f"{gen.generatorOfEmail},"
+        Part1_STR += "email,"
+        Part2_STR += f"\'{gen.generatorOfEmail()}\',"
     if info.include_address:
-        Part1_STR = "address,"
-        Part2_STR = f"{gen.generatorOfAddress},"
+        Part1_STR += "address,"
+        Part2_STR += f"\'{gen.generatorOfAddress()}\',"
     if info.include_phone_number:
-        Part1_STR = "Phone,"
-        Part2_STR = f"{gen.generatorOfPhoneNumber},"
+        Part1_STR += "Phone,"
+        Part2_STR += f"\'{gen.generatorOfPhoneNumber()}\' ,"
     if info.include_job:
-        Part1_STR = "Job,"
-        Part2_STR = f"{gen.generatorOfJob},"
+        Part1_STR += "Job,"
+        Part2_STR += f"\'{gen.generatorOfJob() } \',"
     Part1_STR = Part1_STR[:-1]
     Part2_STR = Part2_STR[:-1]
 
     INSERT_STR = f"INSERT INTO {info.db_table_name} ({Part1_STR}) Values ({Part2_STR});"
+    print(INSERT_STR)
     return INSERT_STR
 
 
@@ -78,17 +80,17 @@ def create_comend(info: GenInfo):
     Part2_STR = ""
     
     if info.include_name:
-        Part1_STR = "name VARCHAR(100),"
+        Part1_STR += "name VARCHAR(100),"
     if info.include_email:
-        Part1_STR = "email VARCHAR(255),"
+        Part1_STR += "email VARCHAR(255),"
     if info.include_address:
-        Part1_STR = "address VARCHAR(255),"
+        Part1_STR += "address VARCHAR(255),"
     if info.include_phone_number:
-        Part1_STR = "Phone INT(10) ,"
+        Part1_STR += "Phone INT(10) ,"
     if info.include_job:
-        Part1_STR = "Job VARCHAR(255),"
+        Part1_STR += "Job VARCHAR(255),"
     Part1_STR = Part1_STR[:-1]
    
 
-    CREATE_STR = f"Create table {info.db_table_name}  (id INT AUTO_INCREMENT PRIMARY KEY, {Part1_STR} ) ;"
+    CREATE_STR = f"Create table if not exists {info.db_table_name}  (id INT AUTO_INCREMENT PRIMARY KEY, {Part1_STR} ) ;"
     return CREATE_STR

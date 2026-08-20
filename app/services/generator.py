@@ -1,31 +1,22 @@
 from faker import Faker
 fake = Faker('pl_PL')
-def generatorOfName (i:int):
-    generatedValue = []
-    for i0 in range(i):
-        generatedValue.append(fake.name())
+
+def generatorOfName ():
     return fake.name()
 
-def generatorOfEmail (i:int):
-    generatedValue = []
-    for i0 in range(i):
-        generatedValue.append(fake.email())
-    return generatedValue
+def generatorOfEmail ():
 
-def generatorOfPhoneNumber (i:int):
-    generatedValue = []
-    for i0 in range(i):
-        generatedValue.append(fake.phone_number())
-    return generatedValue
+    return fake.email()
 
-def generatorOfJob (i:int):
-    generatedValue = []
-    for i0 in range(i):
-        generatedValue.append(fake.job())
-    return generatedValue
+def generatorOfPhoneNumber ():
+ 
+ 
+    return fake.phone_number()
 
-def generatorOfAddress (i:int):
-    generatedValue = []
-    for i0 in range(i):
-        generatedValue.append(fake.address())
-    return generatedValue
+def generatorOfJob ():
+ 
+    return fake.job()
+
+def generatorOfAddress ():
+
+    return fake.address()
