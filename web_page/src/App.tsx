@@ -6,6 +6,7 @@ import ResponsiveAppBar from "./UpBar";
 
 import TextField from '@mui/material/TextField'
 
+
 import FormControlLabel from '@mui/material/FormControlLabel'
 import Switch from '@mui/material/Switch'
 import FormGroup from '@mui/material/FormGroup'
@@ -52,15 +53,17 @@ function App() {
   console.log(result.message);
 };
 
+
   return (
     <>
     <ResponsiveAppBar/>
-    <h1>Generator tabel baz danych</h1>
+  
     <Box 
     sx ={{
       display: 'flex',
       justifyContent: 'center', 
-      alignItems: 'center'
+      alignItems: 'center',
+        pt: 3 
     }}
     >
     <Card
@@ -69,16 +72,16 @@ function App() {
       xs: '100%',  // Na telefonach karta zajmie całą szerokość
       sm: 300,     // Od tabletów wzwyż będzie miała 300px
       md: 400      // Od komputerów wzwyż będzie miała 400px
- 
+    
     } }}
     >
 
       <form onSubmit={submitToGenerator}> <FormGroup >
       <Stack direction="column" spacing={2}>
-      <TextField name="db_address" label="DB Addres" variant="standard" defaultValue="192.168.1.46" />
+      <TextField name="db_address" label="DB Addres" variant="standard" defaultValue="mysql" />
       <TextField name="db_port" label="DB Port" variant="standard" defaultValue="3306"/>
-      <TextField name="db_name" label="DB Name" variant="standard" defaultValue="testowa_z_frontendu"/>
-      <TextField name="db_table_name" label="Table Name" variant="standard" defaultValue="testowa_z_dockera"/>
+      <TextField name="db_name" label="DB Name" variant="standard" defaultValue="my_db"/>
+      <TextField name="db_table_name" label="Table Name" variant="standard" defaultValue="my_table"/>
       
       <TextField name="db_login" label="Table Name" variant="standard" defaultValue="app"/>
       <TextField name="db_password" label="Table Name" variant="standard" defaultValue="haslo123"/>

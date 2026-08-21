@@ -4,8 +4,9 @@ import AppBar from '@mui/material/AppBar';
 import Toolbar from '@mui/material/Toolbar';
 
 import Typography from '@mui/material/Typography';
-
+import CustomizedDialogs from "./CustomizedDialogs"
 import Container from '@mui/material/Container';
+import Box from '@mui/material/Box';
 
 
 
@@ -43,9 +44,12 @@ function ResponsiveAppBar() {
             Generator tabeli baz danych
           </Typography>
 
-         
+          <Box >
+            <CustomizedDialogs/>
+          
+            </Box>
+              
 
-         
         </Toolbar>
       </Container>
     </AppBar>
